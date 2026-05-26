@@ -1,0 +1,495 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Debian Stable - Rakha Maulana</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts (Ubuntu / JetBrains Mono) -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Ubuntu', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Animasi transisi konten */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Kustomisasi scrollbar ala Linux */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d70a53;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#d1d1d1] text-gray-900 flex flex-col relative overflow-hidden select-none">
+
+  <!-- Debian Background Wallpaper (Minimalist Abstract) -->
+  <div class="fixed inset-0 z-0 bg-[#002b36]">
+    <div class="absolute inset-0 opacity-20" style="
+      background-image: radial-gradient(circle at 20% 30%, #d70a53 0%, transparent 40%), 
+                        radial-gradient(circle at 80% 70%, #005b96 0%, transparent 40%);
+    "></div>
+    
+    <!-- Debian Swirl Logo Watermark -->
+    <div class="absolute bottom-12 right-12 opacity-10 pointer-events-none">
+      <svg width="350" height="350" viewBox="0 0 100 100" fill="#ffffff">
+        <path d="M48.5,1.5C26.1,1.5,8,19.6,8,42c0,11.3,4.6,21.5,12,28.8l-1.4,1.4C10.5,64.2,5.5,53.7,5.5,42 c0-23.7,19.3-43,43-43s43,19.3,43,43c0,13.6-6.3,25.8-16.2,33.7l-1.3-1.3C82.8,67.1,88.5,55.2,88.5,42C88.5,19.6,70.9,1.5,48.5,1.5z M48.5,8.5c18.5,0,33.5,15,33.5,33.5c0,11.2-5.5,21.1-14,27.2l-1.3-1.3c7.2-5.5,11.8-14.1,11.8-23.9c0-16.8-13.7-30.5-30.5-30.5 s-30.5,13.7-30.5,30.5c0,10.2,5,19.3,12.8,24.8l-1.4,1.4C21.7,63.9,17.5,53.4,17.5,42C17.5,23.5,32,8.5,48.5,8.5z" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Top Panel (Gnome/Debian Top Bar) -->
+  <header class="h-9 bg-[#1a1a1a] text-gray-300 text-sm flex justify-between items-center px-6 fixed top-0 w-full z-50 shadow-md">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2 font-bold text-white hover:text-[#d70a53] cursor-pointer transition-colors">
+        <div class="w-5 h-5 bg-[#d70a53] rounded-sm flex items-center justify-center text-[10px] text-white">D</div>
+        <span>Activities</span>
+      </div>
+      <div class="hidden md:block text-xs font-medium opacity-60 font-mono">
+        rakha-maulana@debian-stable
+      </div>
+    </div>
+    <div class="absolute left-1/2 -translate-x-1/2 font-bold text-white tracking-wide" id="top-bar-clock">
+      Sel, 26 Mei &nbsp; 00:00
+    </div>
+    <div class="flex items-center gap-5">
+      <i data-lucide="wifi" class="w-4 h-4"></i>
+      <i data-lucide="battery" class="w-4 h-4"></i>
+      <div class="flex items-center gap-2 bg-[#333] px-2 py-0.5 rounded border border-white border-opacity-10 cursor-pointer hover:bg-[#444]">
+        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+        <span class="text-[10px] font-bold">Online</span>
+      </div>
+      <i data-lucide="settings" class="w-4 h-4 cursor-pointer hover:text-white transition-colors"></i>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="mt-9 flex-grow z-20 flex">
+    
+    <!-- Debian Side Dock (Navigation Panel) -->
+    <aside class="w-16 bg-[#1a1a1a] bg-opacity-95 flex flex-col items-center py-6 gap-5 border-r border-black z-30">
+      <button onclick="switchTab('home')" id="dock-btn-home" class="dock-btn p-3 rounded-lg transition-all group relative text-[#d70a53]">
+        <i data-lucide="home" class="w-5.5 h-5.5"></i>
+        <div class="dock-indicator absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-white rounded-r-full transition-transform scale-100"></div>
+      </button>
+
+      <button onclick="switchTab('skills')" id="dock-btn-skills" class="dock-btn p-3 rounded-lg transition-all group relative text-gray-500 hover:text-gray-300">
+        <i data-lucide="cpu" class="w-5.5 h-5.5"></i>
+        <div class="dock-indicator absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-white rounded-r-full transition-transform scale-0"></div>
+      </button>
+
+      <button onclick="switchTab('exp')" id="dock-btn-exp" class="dock-btn p-3 rounded-lg transition-all group relative text-gray-500 hover:text-gray-300">
+        <i data-lucide="briefcase" class="w-5.5 h-5.5"></i>
+        <div class="dock-indicator absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-white rounded-r-full transition-transform scale-0"></div>
+      </button>
+
+      <button onclick="switchTab('blog')" id="dock-btn-blog" class="dock-btn p-3 rounded-lg transition-all group relative text-gray-500 hover:text-gray-300">
+        <i data-lucide="book-open" class="w-5.5 h-5.5"></i>
+        <div class="dock-indicator absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-white rounded-r-full transition-transform scale-0"></div>
+      </button>
+
+      <div class="mt-auto p-3 text-gray-500 hover:text-white cursor-pointer transition-colors border-t border-gray-800 pt-6">
+        <i data-lucide="terminal" class="w-5.5 h-5.5"></i>
+      </div>
+    </aside>
+
+    <!-- Workspace Contents -->
+    <section class="flex-grow p-6 md:p-12 overflow-y-auto max-h-[calc(100vh-60px)]">
+      <div class="max-w-5xl mx-auto">
+        
+        <!-- SECTION 1: HOME (Active by default) -->
+        <div id="section-home" class="tab-content active">
+          <!-- Debian Window Panel -->
+          <div class="bg-[#f2f2f2] rounded-t-xl shadow-2xl border border-gray-400 overflow-hidden mb-12">
+            <!-- Window Title Bar -->
+            <div class="bg-gradient-to-b from-[#4d4d4d] to-[#333333] px-4 py-2 flex justify-between items-center select-none border-b border-black">
+              <div class="flex items-center gap-3 text-white text-sm font-semibold">
+                <i data-lucide="user" class="w-4 h-4 text-[#d70a53]"></i>
+                <span class="tracking-wide uppercase">Profil Pengguna - Rakha Maulana</span>
+              </div>
+              <div class="flex gap-2">
+                <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center hover:bg-gray-600 cursor-pointer text-gray-300 text-xs">−</div>
+                <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center hover:bg-gray-600 cursor-pointer text-gray-300 text-[10px]">▢</div>
+                <div class="w-6 h-6 rounded-full bg-[#cc0000] flex items-center justify-center hover:bg-red-700 cursor-pointer text-white text-xs">✕</div>
+              </div>
+            </div>
+            <!-- Window Body -->
+            <div class="p-8 md:p-10 text-[#222222] bg-[#ffffff]">
+              <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="w-44 h-44 bg-[#222] rounded-lg flex flex-col items-center justify-center text-white border-4 border-[#d70a53] shadow-xl shrink-0">
+                  <span class="text-7xl font-bold">RM</span>
+                  <span class="text-[10px] font-mono mt-2 opacity-50 tracking-widest uppercase">ID: 021-DEB</span>
+                </div>
+                <div class="flex-grow">
+                  <h1 class="text-4xl md:text-5xl font-bold text-[#333] mb-3 tracking-tight">
+                    Rakha Maulana
+                  </h1>
+                  <h2 class="text-lg md:text-xl font-bold text-[#d70a53] mb-6 uppercase tracking-[0.25em]">
+                    IT Infrastructure Specialist
+                  </h2>
+                  <div class="bg-[#f9f9f9] p-6 md:p-8 rounded-lg border-l-4 border-[#d70a53] shadow-inner">
+                    <p class="text-lg leading-relaxed text-gray-600 font-medium italic">
+                      "Selamat datang di portofolio digital saya. Platform ini dirancang sebagai wadah profesional untuk membagikan wawasan karir, menampilkan kompetensi teknis yang saya miliki, serta menyajikan rekam jejak pengalaman kerja secara terstruktur bagi kemitraan korporasi masa depan."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: SKILLS -->
+        <div id="section-skills" class="tab-content">
+          <div class="bg-[#f2f2f2] rounded-t-xl shadow-2xl border border-gray-400 overflow-hidden mb-12">
+            <div class="bg-gradient-to-b from-[#4d4d4d] to-[#333333] px-4 py-2 flex justify-between items-center select-none border-b border-black">
+              <div class="flex items-center gap-3 text-white text-sm font-semibold">
+                <i data-lucide="cpu" class="w-4 h-4 text-[#d70a53]"></i>
+                <span class="tracking-wide uppercase">Kemampuan Sistem & Jaringan</span>
+              </div>
+              <div class="flex gap-2">
+                <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center hover:bg-gray-600 cursor-pointer text-gray-300 text-xs">−</div>
+                <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center hover:bg-gray-600 cursor-pointer text-gray-300 text-[10px]">▢</div>
+                <div class="w-6 h-6 rounded-full bg-[#cc0000] flex items-center justify-center hover:bg-red-700 cursor-pointer text-white text-xs">✕</div>
+              </div>
+            </div>
+            <div class="p-8 md:p-10 text-[#222222] bg-[#ffffff]">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Skill Stack Cards -->
+                <div class="bg-[#f0f0f0] p-6 rounded-lg border border-gray-300">
+                  <h3 class="font-bold text-[#d70a53] mb-4 flex items-center gap-2 uppercase tracking-widest text-xs border-b border-gray-200 pb-2">
+                    <i data-lucide="terminal" class="w-4 h-4"></i> Instrumen Teknis Utama
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="flex justify-between items-center bg-white p-3.5 rounded border border-gray-200 hover:border-gray-400 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-6 h-6" alt="Python Logo">
+                        <span class="font-bold text-sm text-gray-700">Python Scripting</span>
+                      </div>
+                      <span class="text-[10px] bg-[#d70a53] text-white px-2 py-0.5 rounded uppercase font-bold font-mono">Stable</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center bg-white p-3.5 rounded border border-gray-200 hover:border-gray-400 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MikroTik_logo.svg" class="w-6 h-6" alt="Mikrotik Logo">
+                        <span class="font-bold text-sm text-gray-700">Mikrotik Routing</span>
+                      </div>
+                      <span class="text-[10px] bg-[#d70a53] text-white px-2 py-0.5 rounded uppercase font-bold font-mono">Stable</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-3.5 rounded border border-gray-200 hover:border-gray-400 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" class="w-6 h-6" alt="Cisco Logo">
+                        <span class="font-bold text-sm text-gray-700">Cisco Infrastructure</span>
+                      </div>
+                      <span class="text-[10px] bg-[#d70a53] text-white px-2 py-0.5 rounded uppercase font-bold font-mono">Stable</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-3.5 rounded border border-gray-200 hover:border-gray-400 transition-colors">
+                      <div class="flex items-center gap-3">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" class="w-6 h-6" alt="Linux Logo">
+                        <span class="font-bold text-sm text-gray-700">Linux Administration</span>
+                      </div>
+                      <span class="text-[10px] bg-[#d70a53] text-white px-2 py-0.5 rounded uppercase font-bold font-mono">LTS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Diagnostics Shell Simulation -->
+                <div class="bg-[#222] p-6 rounded-lg text-green-400 font-mono text-xs overflow-hidden shadow-2xl flex flex-col justify-between">
+                  <div>
+                    <p class="mb-2 text-gray-500 underline uppercase tracking-widest text-[10px]">Diagnostic Output:</p>
+                    <p class="text-white">rakha@debian-stable:~$ neofetch</p>
+                    <p class="text-pink-500 mt-2 font-bold">Debian GNU/Linux 12 (bookworm)</p>
+                    <p>Kernel: 6.1.0-18-amd64</p>
+                    <p>Uptime: Active & Productive</p>
+                    <p>Shell: bash 5.2.15</p>
+                    <p>Target Instansi: KPP PMA 3</p>
+                    <p>System Standard: High Reliability & Data Integrity</p>
+                  </div>
+                  <div class="mt-6">
+                    <p class="text-gray-500 mb-1">Resource Allocations:</p>
+                    <div class="flex gap-1.5">
+                      <div class="w-full bg-[#444] h-3 rounded-sm overflow-hidden">
+                        <div class="bg-[#d70a53] h-full" style="width: 85%"></div>
+                      </div>
+                      <span class="text-[10px] text-gray-400 shrink-0 font-bold">85% Stable</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: EXPERIENCE -->
+        <div id="section-exp" class="tab-content">
+          <div class="bg-[#f2f2f2] rounded-t-xl shadow-2xl border border-gray-400 overflow-hidden mb-12">
+            <div class="bg-gradient-to-b from-[#4d4d4d] to-[#333333] px-4 py-2 flex justify-between items-center select-none border-b border-black">
+              <div class="flex items-center gap-3 text-white text-sm font-semibold">
+                <i data-lucide="briefcase" class="w-4 h-4 text-[#d70a53]"></i>
+                <span class="tracking-wide uppercase">Riwayat Profesional & Praktik Kerja Lapangan</span>
+              </div>
+              <div class="flex gap-2">
+                <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center hover:bg-gray-600 cursor-pointer text-gray-300 text-xs">−</div>
+                <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center hover:bg-gray-600 cursor-pointer text-gray-300 text-[10px]">▢</div>
+                <div class="w-6 h-6 rounded-full bg-[#cc0000] flex items-center justify-center hover:bg-red-700 cursor-pointer text-white text-xs">✕</div>
+              </div>
+            </div>
+            <div class="p-8 md:p-10 text-[#222222] bg-[#ffffff]">
+              
+              <div class="bg-white border border-gray-300 rounded-lg p-6 md:p-10 shadow-sm">
+                <!-- Header Instansi -->
+                <div class="flex flex-col md:flex-row justify-between items-start mb-10 border-b-2 border-[#d70a53] pb-6">
+                  <div>
+                    <h3 class="text-3xl font-black text-[#333] tracking-tighter">KPP PMA 3</h3>
+                    <p class="text-[#d70a53] font-bold flex items-center gap-2 mt-1.5 uppercase text-xs tracking-widest">
+                      <i data-lucide="map-pin" class="w-4 h-4"></i> Jl. Kalibata, Jakarta Selatan
+                    </p>
+                  </div>
+                  <div class="mt-4 md:mt-0 bg-[#333] text-white px-6 py-2.5 rounded font-mono text-sm border-b-4 border-[#d70a53]">
+                    17 DES 2025 - 17 MAR 2026
+                  </div>
+                </div>
+
+                <!-- Deskripsi Kerja Mendalam -->
+                <div class="space-y-12">
+                  <div class="bg-[#fcfcfc] p-6 rounded-lg border-l-4 border-gray-400">
+                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-[0.4em] mb-3 flex items-center gap-2">
+                      <i data-lucide="info" class="w-4 h-4 text-gray-400"></i> Ringkasan Penugasan
+                    </h4>
+                    <p class="text-base md:text-lg text-gray-700 leading-relaxed font-medium italic">
+                      "Ditempatkan sebagai staf Praktik Kerja Lapangan (PKL) di Kantor Pelayanan Pajak Penanaman Modal Asing (KPP PMA) 3, saya mengemban tanggung jawab penting untuk mendukung efisiensi operasional dan integritas manajemen data perpajakan korporasi asing berskala nasional."
+                    </p>
+                  </div>
+
+                  <div class="grid gap-8">
+                    <!-- Penugasan 1 -->
+                    <div class="flex gap-6 group">
+                      <div class="w-14 h-14 bg-[#f0f0f0] rounded-full flex items-center justify-center shrink-0 border border-gray-200 group-hover:bg-[#d70a53] group-hover:text-white transition-all duration-300">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-bold text-xl text-[#333] mb-2 group-hover:text-[#d70a53] transition-colors">Manajemen Kearsipan & Reorganisasi Dokumentasi Negara</h5>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                          Melakukan proses standarisasi kearsipan tingkat tinggi terhadap seluruh dokumen perpajakan fisik di KPP PMA 3. Tanggung jawab ini mencakup pemilahan secara akurat, identifikasi berkas berdasar nomor registrasi wajib pajak penanaman modal asing, serta pengelompokan yang terstruktur secara logis. Kegiatan restrukturisasi ini secara signifikan mempercepat proses pencarian dokumen fisik (*temu balik data*) bagi para pemeriksa pajak internal.
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Penugasan 2 -->
+                    <div class="flex gap-6 group">
+                      <div class="w-14 h-14 bg-[#f0f0f0] rounded-full flex items-center justify-center shrink-0 border border-gray-200 group-hover:bg-[#d70a53] group-hover:text-white transition-all duration-300">
+                        <i data-lucide="scan" class="w-6 h-6"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-bold text-xl text-[#333] mb-2 group-hover:text-[#d70a53] transition-colors">Digitalisasi Dokumen & Preservasi Sistem Database</h5>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                          Melaksanakan konversi dokumen fisik ke dalam format digital melalui proses pemindaian (*scanning*) tingkat lanjut dengan jaminan kualitas visual maksimal. Setiap hasil pindaian divalidasi ketajamannya agar memenuhi standar pelaporan audit eksternal, sehingga membantu mempercepat realisasi instansi dalam menerapkan lingkungan administrasi tanpa kertas (*paperless office*).
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Penugasan 3 -->
+                    <div class="flex gap-6 group">
+                      <div class="w-14 h-14 bg-[#f0f0f0] rounded-full flex items-center justify-center shrink-0 border border-gray-200 group-hover:bg-[#d70a53] group-hover:text-white transition-all duration-300">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-bold text-xl text-[#333] mb-2 group-hover:text-[#d70a53] transition-colors">Optimasi & Normalisasi Data Microsoft Excel</h5>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                          Mengidentifikasi, menata ulang, dan merapikan lembar kerja Microsoft Excel penatausahaan pajak yang sebelumnya berantakan dan tidak konsisten. Memanfaatkan teknik pengolahan data spreadsheet guna membersihkan anomali duplikasi data serta merestrukturisasi format laporan agar menjadi bersih, valid, serta siap digunakan oleh pimpinan divisi untuk analisis taktis.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: BLOG & SOCIAL -->
+        <div id="section-blog" class="tab-content">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Blog Panel -->
+            <div class="bg-[#f2f2f2] rounded-t-xl shadow-2xl border border-gray-400 overflow-hidden mb-12">
+              <div class="bg-gradient-to-b from-[#4d4d4d] to-[#333333] px-4 py-2 flex justify-between items-center select-none border-b border-black">
+                <div class="flex items-center gap-3 text-white text-sm font-semibold">
+                  <i data-lucide="book-open" class="w-4 h-4 text-[#d70a53]"></i>
+                  <span class="tracking-wide uppercase">Publikasi & Dokumen Internal</span>
+                </div>
+              </div>
+              <div class="p-6 md:p-8 text-[#222222] bg-[#ffffff] space-y-4">
+                
+                <div class="flex justify-between items-center p-4 bg-white border border-gray-200 hover:border-[#d70a53] cursor-pointer transition-all rounded-lg group">
+                  <div>
+                    <h4 class="font-bold text-sm text-gray-800 group-hover:text-[#d70a53] transition-colors">Digitalisasi Arsip Instansi Penanaman Modal</h4>
+                    <p class="text-xs text-gray-400 mt-1">Studi Kasus Kearsipan Digital modern</p>
+                  </div>
+                  <span class="text-[9px] bg-gray-200 text-gray-600 px-2 py-0.5 rounded font-bold font-mono">Archive</span>
+                </div>
+
+                <div class="flex justify-between items-center p-4 bg-white border border-gray-200 hover:border-[#d70a53] cursor-pointer transition-all rounded-lg group">
+                  <div>
+                    <h4 class="font-bold text-sm text-gray-800 group-hover:text-[#d70a53] transition-colors">Prinsip Pembersihan Basis Data menggunakan Excel</h4>
+                    <p class="text-xs text-gray-400 mt-1">Panduan optimasi laporan birokrasi pemerintah</p>
+                  </div>
+                  <span class="text-[9px] bg-[#d70a53] text-white px-2 py-0.5 rounded font-bold font-mono">Draft</span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Social Media & Contact Panel -->
+            <div class="bg-[#f2f2f2] rounded-t-xl shadow-2xl border border-gray-400 overflow-hidden mb-12">
+              <div class="bg-gradient-to-b from-[#4d4d4d] to-[#333333] px-4 py-2 flex justify-between items-center select-none border-b border-black">
+                <div class="flex items-center gap-3 text-white text-sm font-semibold">
+                  <i data-lucide="settings" class="w-4 h-4 text-[#d70a53]"></i>
+                  <span class="tracking-wide uppercase">Saluran Komunikasi Profesional</span>
+                </div>
+              </div>
+              <div class="p-6 md:p-8 text-[#222222] bg-[#ffffff] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <a href="#" class="bg-[#ff0000] text-white p-3 rounded flex items-center justify-center gap-3 hover:opacity-90 transition-opacity">
+                  <i data-lucide="youtube" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider">YouTube</span>
+                </a>
+
+                <a href="#" class="bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white p-3 rounded flex items-center justify-center gap-3 hover:opacity-90 transition-opacity">
+                  <i data-lucide="instagram" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider">Instagram</span>
+                </a>
+
+                <a href="#" class="bg-[#0077b5] text-white p-3 rounded flex items-center justify-center gap-3 hover:opacity-90 transition-opacity">
+                  <i data-lucide="linkedin" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider">LinkedIn</span>
+                </a>
+
+                <a href="#" class="bg-[#25D366] text-white p-3 rounded flex items-center justify-center gap-3 hover:opacity-90 transition-opacity">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider">WhatsApp</span>
+                </a>
+
+                <a href="#" class="bg-black text-white p-3 rounded flex items-center justify-center gap-3 hover:opacity-90 transition-opacity col-span-1 sm:col-span-2">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider">TikTok</span>
+                </a>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Debian Status Bar Footer -->
+  <footer class="h-6 bg-[#1a1a1a] text-[10px] text-gray-500 flex items-center px-6 justify-between fixed bottom-0 w-full z-50 font-mono border-t border-black">
+    <div class="flex items-center gap-4">
+      <span class="text-white font-bold tracking-widest uppercase">debian_v12.5_stable</span>
+      <span>•</span>
+      <span>PKL_KPP_PMA_3_KALIBATA</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="hover:text-white cursor-pointer transition-colors">Dinas Lapangan: 17/12/2025_Ke_17/03/2026</span>
+      <div class="w-2 h-2 bg-[#d70a53] rounded-full"></div>
+    </div>
+  </footer>
+
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    // Fungsi Sistem Perpindahan Tab
+    function switchTab(tabId) {
+      // 1. Sembunyikan seluruh konten tab
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+
+      // 2. Tampilkan konten tab yang dipilih
+      const targetSection = document.getElementById('section-' + tabId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      // 3. Atur gaya tombol dock aktif
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.classList.remove('text-[#d70a53]');
+        btn.classList.add('text-gray-500', 'hover:text-gray-300');
+        // Sembunyikan indikator bar samping
+        const indicator = btn.querySelector('.dock-indicator');
+        if (indicator) {
+          indicator.classList.remove('scale-100');
+          indicator.classList.add('scale-0');
+        }
+      });
+
+      // 4. Aktifkan tombol yang diklik
+      const activeBtn = document.getElementById('dock-btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-gray-500', 'hover:text-gray-300');
+        activeBtn.classList.add('text-[#d70a53]');
+        const activeIndicator = activeBtn.querySelector('.dock-indicator');
+        if (activeIndicator) {
+          activeIndicator.classList.remove('scale-0');
+          activeIndicator.classList.add('scale-100');
+        }
+      }
+    }
+
+    // Fungsi Pengatur Waktu Nyata di Top Bar
+    function updateClock() {
+      const now = new Date();
+      const optionsDay = { weekday: 'short', day: 'numeric', month: 'short' };
+      const dateString = now.toLocaleDateString('id-ID', optionsDay);
+      const timeString = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+      
+      document.getElementById('top-bar-clock').innerHTML = `${dateString} &nbsp; ${timeString}`;
+    }
+
+    // Jalankan jam secara dinamis
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
+
+```
+
